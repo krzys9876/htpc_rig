@@ -39,9 +39,9 @@ KEYSaddr = 0x20
 
 LCD_RST_PIN=23
 
-URL='http://192.168._'
-MPC_URL='http://192.168._:13579'
-VLC_URL='http://192.168._:8080'
+URL='http://192.168.103.122'
+MPC_URL='http://192.168.3.97:13579'
+VLC_URL='http://192.168.3.97:8080'
 VLC_PASS='vlc'
 
 # debug only
@@ -979,9 +979,12 @@ class VolumioReader:
         else:                
             pimage=Image.open(img).rotate(180,expand=True)
             pimage2=pimage.resize((scx,scy),resample=Image.LANCZOS)
-            OLED.Display_Image(pimage2)
+            try:
+                OLED.Display_Image(pimage2)
+            except Exception as e:
+                printTimestamp()
+                print("[3:]Image display error(): {0}".format(str(e)))
 
-        
 
     def printAlbumArt(self):
         if('/home/pi/' in self.vState.albumArt):
